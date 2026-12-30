@@ -342,12 +342,12 @@ Non vu en réel : `count:finish` (levée puis retombée à la fin du tour),
 - **Correctif A fait** (test rouge d'abord, 191 verts) : `pre` laisse toujours passer
   `SubagentHandback`, sous le verrou du compte comme sous le verrou de contexte. Pas
   encore revu en réel.
-- **Point B fait** (décision de Wladimir : oui, 197 verts, test rouge d'abord) : le hook de prompt
+- **Point B fait** (décision de sunnywlad : oui, 197 verts, test rouge d'abord) : le hook de prompt
   laisse passer un prompt qui commence par `<task-notification>` au verrou du compte. Le verrou
-  de contexte aussi (étendu sur ordre de Wladimir : perdre un rapport est pire). Essai réel 2026-10-19 : A confirmé (le sous-agent a livré son rapport sous `count:1`). B raté : le rapport est arrivé en `<agent-message from="...">`, pas en `<task-notification>`, et le hook l'a bloqué. Corrigé : les deux balises passent (202 verts), vu en réel (2e essai, `count:1`, task 2/1) : l'orchestrateur a reçu le rapport du sous-agent au verrou, sans refus de prompt. Texte d'origine : B, le hook de prompt laisse passer `<task-notification>` : décision
-  de Wladimir en attente (rapport reçu au prix d'un tour de modèle, ou perdu).
+  de contexte aussi (étendu sur ordre de sunnywlad : perdre un rapport est pire). Essai réel 2026-10-19 : A confirmé (le sous-agent a livré son rapport sous `count:1`). B raté : le rapport est arrivé en `<agent-message from="...">`, pas en `<task-notification>`, et le hook l'a bloqué. Corrigé : les deux balises passent (202 verts), vu en réel (2e essai, `count:1`, task 2/1) : l'orchestrateur a reçu le rapport du sous-agent au verrou, sans refus de prompt. Texte d'origine : B, le hook de prompt laisse passer `<task-notification>` : décision
+  de sunnywlad en attente (rapport reçu au prix d'un tour de modèle, ou perdu).
 - **`Stop`** : question ouverte, aucun cas d'usage (bloquer `Stop` force à continuer, l'inverse
-  d'un plafond) ; clos « sans objet » (2026-10-19), sauf cas précis de Wladimir.
+  d'un plafond) ; clos « sans objet » (2026-10-19), sauf cas précis de sunnywlad.
 
 ### Prochaine session, dans cet ordre
 
@@ -414,7 +414,7 @@ Non vu en réel : `count:finish` (levée puis retombée à la fin du tour),
    `~/.claude/count/calib.log`, sessions avec un `count:` actif seulement : `t`, `sid`,
    `used`, `resets_at`, `tokens` par modèle). Première lecture réelle : 4 lignes
    cohérentes ; 240k tokens de cache lu sans bouger `used`.
-   **Étalonnage écarté (2026-10-19, Wladimir)** : il utilise Claude dans d'autres sessions, donc
+   **Étalonnage écarté (2026-10-19, sunnywlad)** : il utilise Claude dans d'autres sessions, donc
    la fenêtre ne peut pas être isolée et K ne peut pas être étalonné proprement. Le point 4
    reste en l'état (étape 1 faite, journal `calib.log`), sans comptage en points.
    Texte antérieur, caduc : **Prochaine étape** : essais d'étalonnage (fenêtre seule, hors réinitialisation,
@@ -469,7 +469,7 @@ Non vu en réel : `count:finish` (levée puis retombée à la fin du tour),
      `stream_event` (`directsdk.py`, vers la ligne 690) et jette cet événement.
    - Conséquence pour le point 4 : pour les agents Hermes, un plafond en points est
      faisable sans conversion tokens vers points, si le plugin transmet la valeur.
-   - **Étape 1 faite et vue en réel (A, décision de Wladimir)** : `count.sh quota` lit un
+   - **Étape 1 faite et vue en réel (A, décision de sunnywlad)** : `count.sh quota` lit un
      `rate_limit_event` sur stdin et le fusionne dans `quota.json` avec les règles de la
      status line (même fenêtre à 60 s près : valeur plus basse perdante ; fenêtre plus
      ancienne ignorée ; plus récente remplaçante ; `utilization` fraction convertie en
@@ -534,7 +534,7 @@ Non vu en réel : `count:finish` (levée puis retombée à la fin du tour),
      (profil d'essai, jamais `default`), accepter le consentement, essai réel avec
      `count:1` à `count:3` (`hermes -p claudesub chat -q`), puis `redacteur`. Vérifier
      que la passerelle relance bien le plugin patché. Un affichage de l'état côté
-     Hermes reste à décider. Ajuster à l'usage (décision de Wladimir).
+     Hermes reste à décider. Ajuster à l'usage (décision de sunnywlad).
 
 Règles de la passe : un point à la fois, `count:1` seulement pour les essais (au-delà,
 la consommation de tokens est inutile),
