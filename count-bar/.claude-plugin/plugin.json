@@ -4,6 +4,6 @@
   "description": "Buttons above the prompt for the count:N hooks: global ctx lock switch, count:finish, count:off",
   "types": "./types/index.d.ts",
   "author": {
-    "name": "Wladimir Blaise"
+    "name": "sunnywlad"
   }
 }
